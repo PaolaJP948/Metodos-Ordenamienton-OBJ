@@ -3,14 +3,16 @@ import models.Person;
 
 public class App {
     public static void main(String[] args) throws Exception {
-
+        PersonController orden = new PersonController();
         Person[] personas = {
-            new Person("Juan", 25),
-            new Person("Ana", 19),
-            new Person("Carlos", 30),
-            new Person( "Maria", 22),
-            new Person("Diego", 115),
+            new Person("Juan", 25, new int[] {10, 15, 20}),
+            new Person("Ana", 19, new int[] {15, 15, 20}),
+            new Person("Carlos", 30, new int[] {10, 10, 10}),
+            new Person( "Maria", 22, new int[] {20, 15, 20}),
+            new Person("Diego", 15, new int[] {20,10,20}),
         };
+
+        System.out.println(personas[0].valueName)
 
         for (Person person : personas){
             System.out.println(person);
@@ -22,6 +24,10 @@ public class App {
         for (Person person : personas){
             System.out.println(person.getName()+ " - " + person.getAge());
         }
+
+        System.out.println("-------personas Ordenadas------");
+        orden.sortPersonByAge(personas);
+        orden.mostrarArreglo(personas);
 
     }
 }

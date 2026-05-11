@@ -20,4 +20,21 @@ public class PersonController{
 
         }
     }
+
+    //metodo ordena las personas segun el
+    //preomedio de sus notas con seleccion 
+
+    public void sortPersonByAvrNotas(Person[] personas){
+        for (int i = 0; i< personas.length; i++){
+            int index = i;
+
+            for (int j = i+1; j< personas.length; j++){
+                //Comparacion para actualizar el indice(index)
+                if(personas[j].getAge() <personas[index].getAge()){
+                    index = j;
+                }
+            }
+        }
+
+    }
 }
